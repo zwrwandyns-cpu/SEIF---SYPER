@@ -2781,5 +2781,37 @@ ${ke}`)({log:(...Y)=>E.push(Y.map(il).join(" ")),error:(...Y)=>E.push("خطأ: "
 <script id="seif-offline-screen-script">
 (()=>{const screen=document.getElementById('seif-offline-screen');const retry=document.getElementById('seif-offline-retry');if(!screen||!retry)return;const show=()=>screen.classList.add('sc-visible');const hide=()=>screen.classList.remove('sc-visible');retry.addEventListener('click',()=>{if(navigator.onLine){retry.textContent='جارٍ إعادة التحميل…';location.reload()}else{retry.textContent='ما زال الاتصال غير متاح';setTimeout(()=>retry.textContent='إعادة المحاولة',1800)}});window.addEventListener('offline',show);window.addEventListener('online',hide);if(!navigator.onLine)show();})();
 </script>
+
+<style id="seif-install-ui-style">
+#seif-install-tools{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:2147482000;display:flex;gap:8px;align-items:center;direction:rtl;font-family:Tahoma,Arial,sans-serif}
+#seif-install-tools a,#seif-install-tools button{border:1px solid #3adcf3;border-radius:13px;padding:9px 13px;font-size:12px;font-weight:900;text-decoration:none;box-shadow:0 5px 22px #0007;cursor:pointer;white-space:nowrap}
+#seif-pwa-install{background:linear-gradient(110deg,#19d5ee,#7c4dff);color:#061326}
+#seif-apk-download{background:#0b1a38;color:#eafaff;border-color:#785cff}
+#seif-install-help{position:fixed;inset:0;z-index:2147482500;display:none;align-items:center;justify-content:center;padding:22px;background:#020817d9;font-family:Tahoma,Arial,sans-serif;direction:rtl}
+#seif-install-help.sc-open{display:flex}
+#seif-install-help .sc-install-card{width:min(100%,420px);padding:24px;border:1px solid #2b7198;border-radius:22px;background:#0b1732;color:#f5f9ff;box-shadow:0 20px 70px #000a}
+#seif-install-help h2{margin:0 0 12px;font-size:21px}
+#seif-install-help p{line-height:1.9;color:#c3d2eb;font-size:14px}
+#seif-install-help .sc-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+#seif-install-help a,#seif-install-help button{border:0;border-radius:12px;padding:11px 14px;font-weight:900;text-decoration:none;cursor:pointer}
+#seif-install-help a{background:#19cde7;color:#061326}#seif-install-help button{background:#263653;color:#fff}
+@media(max-width:420px){#seif-install-tools{left:8px;top:calc(env(safe-area-inset-top,0px) + 8px);gap:5px}#seif-install-tools a,#seif-install-tools button{padding:8px 9px;font-size:11px}}
+@media(display-mode:standalone){#seif-install-tools{display:none}}
+</style>
+<div id="seif-install-tools" aria-label="خيارات تثبيت SEIF CYBER">
+ <button id="seif-pwa-install" type="button">تثبيت التطبيق</button>
+ <a id="seif-apk-download" href="https://github.com/zwrwandyns-cpu/SEIF---SYPER/releases/download/android-latest/SEIF-CYBER.apk">تحميل APK</a>
+</div>
+<div id="seif-install-help" role="dialog" aria-modal="true" aria-labelledby="seif-install-title">
+ <section class="sc-install-card">
+  <h2 id="seif-install-title">تثبيت SEIF CYBER</h2>
+  <p id="seif-install-message">لو ظهر خيار التثبيت في المتصفح، اضغط عليه لتثبيت المنصة كتطبيق. ويمكنك أيضًا تنزيل نسخة Android APK.</p>
+  <div class="sc-actions"><a href="https://github.com/zwrwandyns-cpu/SEIF---SYPER/releases/download/android-latest/SEIF-CYBER.apk">تنزيل APK للأندرويد</a><button id="seif-install-close" type="button">إغلاق</button></div>
+ </section>
+</div>
+<script id="seif-install-ui-script">
+(()=>{let installEvent=null;const btn=document.getElementById('seif-pwa-install');const modal=document.getElementById('seif-install-help');const close=document.getElementById('seif-install-close');const msg=document.getElementById('seif-install-message');if(!btn||!modal||!close)return;const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(isStandalone()){btn.textContent='التطبيق مثبت';btn.disabled=true;btn.style.opacity='.75';}window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;btn.textContent='تثبيت التطبيق';});window.addEventListener('appinstalled',()=>{installEvent=null;btn.textContent='تم تثبيت التطبيق';btn.disabled=true;});btn.addEventListener('click',async()=>{if(isStandalone()){msg.textContent='أنت تستخدم SEIF CYBER كتطبيق بالفعل.';modal.classList.add('sc-open');return;}if(installEvent){installEvent.prompt();const choice=await installEvent.userChoice;installEvent=null;if(choice&&choice.outcome==='accepted'){btn.textContent='جارٍ التثبيت…';}return;}msg.textContent='لتثبيت نسخة المتصفح: افتح قائمة الثلاث نقاط في Chrome ثم اختر «تثبيت التطبيق» إذا ظهر الخيار. ويمكنك تنزيل نسخة APK من الزر الموجود أعلى الصفحة بعد نشر إصدار Android.';modal.classList.add('sc-open');});close.addEventListener('click',()=>modal.classList.remove('sc-open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('sc-open');});})();
+</script>
+
 </body>
 </html>
