@@ -1,48 +1,31 @@
 
-name: Build SEIF CYBER Android APK
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-on:
-  push:
-    branches: [main, master]
-    paths:
-      - 'android-app/**'
-      - '.github/workflows/android-apk.yml'
-  workflow_dispatch:
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
-permissions:
-  contents: write
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+    <application
+        android:allowBackup="true"
+        android:label="SEIF CYBER"
+        android:usesCleartextTraffic="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
-    steps:
-      - name: Get project
-        uses: actions/checkout@v4
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="unspecified">
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+        </activity>
+    </application>
 
-      - name: Build APK
-        working-directory: android-app
-        run: gradle --no-daemon assembleDebug
-
-      - name: Prepare APK
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk SEIF-CYBER.apk
-
-      - name: Publish APK
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-latest
-          name: SEIF CYBER Android
-          prerelease: true
-          make_latest: false
-          files: SEIF-CYBER.apk
+</manifest>
