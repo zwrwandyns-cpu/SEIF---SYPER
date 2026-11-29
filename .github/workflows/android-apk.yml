@@ -1,1 +1,49 @@
 
+name: Build SEIF CYBER Android APK
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: android-app
+        run: gradle --no-daemon assembleDebug
+
+      - name: Prepare APK
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk SEIF-CYBER.apk
+
+      - name: Publish APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: SEIF CYBER Android
+          prerelease: true
+          make_latest: false
+          files: SEIF-CYBER.apk
+          
